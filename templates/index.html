@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Evento{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">{{ evento.nombre }}</h1>
+    <p class="lead">{{ evento.descripcion }}</p>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>📅 Fecha</h5>
+            <p>{{ evento.fecha }}</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>📍 Lugar</h5>
+            <p>{{ evento.lugar }}</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h5>🎟 Cupos</h5>
+            <p>{{ inscritos|length }} inscritos</p>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="/registro" class="btn btn-success btn-lg">Inscribirse</a>
+</div>
+
+<hr>
+
+<h3 class="mt-4">Participantes</h3>
+
+<ul class="list-group">
+    {% for persona in inscritos %}
+        <li class="list-group-item">
+            {{ persona.nombre }} - {{ persona.email }}
+        </li>
+    {% else %}
+        <li class="list-group-item">No hay inscritos aún</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
